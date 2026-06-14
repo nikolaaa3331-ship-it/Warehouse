@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Складова система</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-title">СкладПро</span>
+        <span class="logo-sub">Управление на склад</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        Табло
+      </a>
+      <a href="#" class="nav-item" data-view="inventory">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        </svg>
+        Продукти
+      </a>
+      <a href="#" class="nav-item" data-view="add">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/>
+          <line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+        Добави продукт
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="version-badge">v1.0.0</div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <section class="view active" id="view-dashboard">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Табло</h1>
+          <p class="page-sub">Преглед на склада в реално време</p>
+        </div>
+        <button class="btn btn-primary" id="exportBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Експорт CSV
+        </button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card stat-blue">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="statTotal">0</span>
+            <span class="stat-label">Общо продукти</span>
+          </div>
+        </div>
+        <div class="stat-card stat-green">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="statValue">0 лв.</span>
+            <span class="stat-label">Обща стойност</span>
+          </div>
+        </div>
+        <div class="stat-card stat-orange">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="statLow">0</span>
+            <span class="stat-label">Под минимума</span>
+          </div>
+        </div>
+        <div class="stat-card stat-purple">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+              <line x1="4" y1="22" x2="4" y2="15"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="statCategories">0</span>
+            <span class="stat-label">Категории</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Предупреждения за ниски наличности</h2>
+        </div>
+        <div id="lowStockList" class="low-stock-list">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <p>Всички наличности са достатъчни</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-inventory">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Продукти</h1>
+          <p class="page-sub">Управление на складовите наличности</p>
+        </div>
+        <button class="btn btn-primary" onclick="switchView('add')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Нов продукт
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="filters-row">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="searchInput" class="input search-input" placeholder="Търси по име или категория…" />
+          </div>
+          <select id="categoryFilter" class="input select-input">
+            <option value="">Всички категории</option>
+          </select>
+          <select id="stockFilter" class="input select-input">
+            <option value="">Всички наличности</option>
+            <option value="low">Под минимума</option>
+            <option value="ok">Достатъчно</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" id="productsTable">
+            <thead>
+              <tr>
+                <th class="sortable" data-col="name">Продукт <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-col="category">Категория <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-col="quantity">Количество <span class="sort-icon">↕</span></th>
+                <th>Мин. праг</th>
+                <th class="sortable" data-col="price">Ед. цена <span class="sort-icon">↕</span></th>
+                <th>Обща ст-ст</th>
+                <th>Статус</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody id="productsBody"></tbody>
+          </table>
+          <div id="noResults" class="empty-state hidden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <p>Няма намерени продукти</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-add">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title" id="formTitle">Добави продукт</h1>
+          <p class="page-sub">Попълни данните за новия продукт</p>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <form id="productForm" novalidate>
+          <input type="hidden" id="editId" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="fName">Наименование <span class="required">*</span></label>
+              <input type="text" id="fName" class="input" placeholder="напр. Офис стол" />
+              <span class="form-error" id="errName"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fCategory">Категория <span class="required">*</span></label>
+              <div class="input-combo">
+                <input type="text" id="fCategory" class="input" placeholder="напр. Мебели" list="categoryList" />
+                <datalist id="categoryList"></datalist>
+              </div>
+              <span class="form-error" id="errCategory"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fQty">Количество <span class="required">*</span></label>
+              <input type="number" id="fQty" class="input" placeholder="0" min="0" />
+              <span class="form-error" id="errQty"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fMin">Минимален праг <span class="required">*</span></label>
+              <input type="number" id="fMin" class="input" placeholder="0" min="0" />
+              <span class="form-error" id="errMin"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fPrice">Единична цена (лв.) <span class="required">*</span></label>
+              <input type="number" id="fPrice" class="input" placeholder="0.00" min="0" step="0.01" />
+              <span class="form-error" id="errPrice"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fDesc">Бележки</label>
+              <input type="text" id="fDesc" class="input" placeholder="Незадължително описание" />
+            </div>
+          </div>
+
+          <div class="preview-box" id="previewBox">
+            <div class="preview-item">
+              <span class="preview-label">Обща стойност:</span>
+              <span class="preview-value" id="previewTotal">0.00 лв.</span>
+            </div>
+            <div class="preview-item">
+              <span class="preview-label">Статус:</span>
+              <span class="preview-value" id="previewStatus">—</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="cancelBtn">Отказ</button>
+            <button type="submit" class="btn btn-primary" id="submitBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                <polyline points="17 21 17 13 7 13 7 21"/>
+                <polyline points="7 3 7 8 15 8"/>
+              </svg>
+              Запази
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal-overlay hidden" id="deleteModal">
+    <div class="modal">
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+          <path d="M10 11v6"/><path d="M14 11v6"/>
+          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+        </svg>
+      </div>
+      <h3 class="modal-title">Изтриване на продукт</h3>
+      <p class="modal-text">Сигурни ли сте, че искате да изтриете <strong id="deleteProductName"></strong>? Това действие е необратимо.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="cancelDelete">Отказ</button>
+        <button class="btn btn-danger" id="confirmDelete">Изтрий</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <footer style="text-align:center;padding:20px;font-size:0.78rem;color:#666;border-top:1px solid rgba(255,255,255,0.06);margin-top:40px;">
+    Made by <a href="https://nikola-angelov.eu" target="_blank" style="color:#a78bfa;text-decoration:none;font-weight:600;">Nikola Angelov</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
